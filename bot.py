@@ -18,12 +18,12 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(level
 logger = logging.getLogger(__name__)
 
 # --- [ CONFIGURATION ] ---
-BOT_TOKEN = "Enter_Bot_Token"
+BOT_TOKEN = "8741734475:AAEX1dev1oW32hEmEPEoOqmp4pfSq2gHwZY"
 DEVELOPER_ID = "@The_Dark_Mamun"  # Developer ID
-ADMIN_IDS = [7810637734]  # Add admin user IDs here
-OWNER_ID = [7810637734] # Replace with your Owner ID
-BOT_ID = [8856438816]  # Add Bot IDs here
-BOT_USERNAME = "@GX_BOMBERBOT"
+ADMIN_IDS = [7948701400]  # Add admin user IDs here
+OWNER_ID = [7948701400] # Replace with your Owner ID
+BOT_ID = [8741734475]  # Add Bot IDs here
+BOT_USERNAME = "@RxSmsSf_bot"
 bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode="HTML"))
 dp = Dispatcher()
 stop_signals = {}
