@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
 #GX SMS BOMBER BOT ; Dev: @The_Dark_Mamun ; main channel: https://t.me/GAJARBOTOLX; main group: https://t.me/gajarbotolxchat; logs channel: https://t.me/GXlogschannel; credit: @The_Dark_Mamun
+from aiohttp import web
+import os
 import asyncio
 import aiohttp
 from aiogram.types import FSInputFile
@@ -2240,21 +2242,44 @@ async def handle_other_messages(message: types.Message):
             reply_markup=create_main_keyboard(),
             parse_mode="HTML"
         )
+        
+
+# --- [ DUMMY WEB SERVER CONFIGURATION ] ---
+async def handle_ping(request):
+    """Render বা UptimeRobot থেকে আসা পিং রিকোয়েস্টের উত্তর দেবে"""
+    return web.Response(text="Bot is alive and running!", status=200)
+
+async def start_dummy_server():
+    """ব্যাকগ্রাউন্ডে একটি aiohttp ওয়েব সার্ভার রান করাবে"""
+    app = web.Application()
+    app.router.add_get('/', handle_ping)
+    
+    runner = web.AppRunner(app)
+    await runner.setup()
+    
+    # Render নিজে থেকে PORT এনভায়রনমেন্ট ভেরিয়েবল সেট করে
+    port = int(os.environ.get("PORT", 10000))
+    
+    site = web.TCPSite(runner, '0.0.0.0', port)
+    await site.start()
+    logger.info(f"Dummy Web Server is running on port {port}")
 
 async def main():
-    """Main function to start the bot"""
-    logger.info("Starting Ultimate Bomber Bot...")
+    """Main function to start the bot and web server"""
+    logger.info("Starting Ultimate Bomber Bot with Dummy Server...")
     logger.info(f"Developer: {DEVELOPER_ID}")
     logger.info(f"Loaded APIs: {len(ULTIMATE_APIS)}")
     
     try:
-        # Start polling
+        # ১. ওয়েব সার্ভারটিকে ব্যাকগ্রাউন্ড টাস্ক হিসেবে চালু করা (এটি পোলিংকে ব্লক করবে না)
+        asyncio.create_task(start_dummy_server())
+        
+        # ২. বটের পোলিং চালু করা
         await dp.start_polling(bot)
     except Exception as e:
         logger.error(f"Bot crashed: {e}")
         logger.info("Restarting in 5 seconds...")
         await asyncio.sleep(5)
-        # Restart
         await main()
 
 if __name__ == "__main__":
