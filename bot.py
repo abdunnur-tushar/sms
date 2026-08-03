@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 # --- [ CONFIGURATION ] ---
 BOT_TOKEN = "8741734475:AAEX1dev1oW32hEmEPEoOqmp4pfSq2gHwZY"
-DEVELOPER_ID = "@The_Dark_Mamun"  # Developer ID
+DEVELOPER_ID = "@an_tushar"  # Developer ID
 ADMIN_IDS = [7948701400]  # Add admin user IDs here
 OWNER_ID = [7948701400] # Replace with your Owner ID
 BOT_ID = [8741734475]  # Add Bot IDs here
